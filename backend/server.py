@@ -589,18 +589,18 @@ async def invoice_pdf(iid: str, user: dict = Depends(get_current_user)):
     y -= 8 * mm
     c.setFont("Helvetica", 11)
     c.drawRightString(160 * mm, y, "Subtotal:")
-    c.drawRightString(w - 22 * mm, y, f"{inv['subtotal']:.2f}")
+    c.drawRightString(w - 22 * mm, y, f"{inv['subtotal']:,.0f} IQD")
     y -= 6 * mm
     c.drawRightString(160 * mm, y, "Discount:")
-    c.drawRightString(w - 22 * mm, y, f"{inv['discount']:.2f}")
+    c.drawRightString(w - 22 * mm, y, f"{inv['discount']:,.0f} IQD")
     y -= 6 * mm
     c.drawRightString(160 * mm, y, "Tax:")
-    c.drawRightString(w - 22 * mm, y, f"{inv['tax']:.2f}")
+    c.drawRightString(w - 22 * mm, y, f"{inv['tax']:,.0f} IQD")
     y -= 8 * mm
     c.setFont("Helvetica-Bold", 13)
     c.setFillColor(colors.HexColor("#2C5545"))
     c.drawRightString(160 * mm, y, "TOTAL:")
-    c.drawRightString(w - 22 * mm, y, f"{inv['total']:.2f}")
+    c.drawRightString(w - 22 * mm, y, f"{inv['total']:,.0f} IQD")
     c.setFillColor(colors.black)
     y -= 15 * mm
     c.setFont("Helvetica-Oblique", 9)
@@ -745,6 +745,9 @@ async def get_settings(user: dict = Depends(get_current_user)):
         "telegram_bot_token": "",
         "telegram_chat_id": "",
     }
+    # set default currency on first access if missing
+    if not s.get("currency"):
+        s["currency"] = "IQD"
     # don't expose full token except for admin
     if user["role"] != "admin":
         s["telegram_bot_token"] = "***" if s.get("telegram_bot_token") else ""

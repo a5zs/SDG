@@ -53,7 +53,7 @@ export default function Dashboard() {
         <Stat label={t("total_patients")} value={stats.total_patients} icon={Users} tone="brand" testId="stat-patients" />
         <Stat label={t("critical_patients")} value={stats.critical_patients} icon={AlertTriangle} tone="critical" testId="stat-critical" />
         <Stat label={t("today_appointments")} value={stats.today_appointments} icon={CalendarClock} tone="warn" testId="stat-appointments" />
-        <Stat label={t("total_revenue")} value={Number(stats.total_revenue || 0).toLocaleString()} icon={Wallet} tone="brand" testId="stat-revenue" />
+        <Stat label={t("total_revenue")} value={`${Number(stats.total_revenue || 0).toLocaleString()} د.ع`} icon={Wallet} tone="brand" testId="stat-revenue" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">

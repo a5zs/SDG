@@ -132,7 +132,7 @@ export default function Billing() {
 
                 <div className="bg-cream p-3 rounded-lg flex justify-between">
                   <span className="font-medium text-ink-soft">{t("total")}</span>
-                  <span className="font-display font-bold text-xl text-brand">{total.toFixed(2)}</span>
+                  <span className="font-display font-bold text-xl text-brand">{total.toLocaleString()} د.ع</span>
                 </div>
               </div>
               <DialogFooter>
@@ -164,8 +164,8 @@ export default function Billing() {
                 <TableRow key={inv.id} className="hover:bg-cream/60">
                   <TableCell className="font-mono text-sm">{inv.invoice_number}</TableCell>
                   <TableCell>{inv.patient_name || "—"}</TableCell>
-                  <TableCell className="font-semibold">{Number(inv.total).toFixed(2)}</TableCell>
-                  <TableCell>{Number(inv.paid_amount || 0).toFixed(2)}</TableCell>
+                  <TableCell className="font-semibold">{Number(inv.total).toLocaleString()} د.ع</TableCell>
+                  <TableCell>{Number(inv.paid_amount || 0).toLocaleString()} د.ع</TableCell>
                   <TableCell><Badge className={`${statusColor[inv.status]} border-0`}>{t(inv.status)}</Badge></TableCell>
                   <TableCell className="text-sm text-ink-soft">{(inv.created_at || "").slice(0, 10)}</TableCell>
                   <TableCell className="text-end">
