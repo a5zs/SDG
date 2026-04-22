@@ -37,7 +37,7 @@ export default function Login() {
       {/* Visual panel */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <img
-          src="https://images.pexels.com/photos/7108324/pexels-photo-7108324.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1024&w=1536"
+          src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=70"
           alt="clinic"
           className="absolute inset-0 w-full h-full object-cover"
         />
