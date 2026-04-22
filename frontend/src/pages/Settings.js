@@ -22,6 +22,7 @@ export default function Settings() {
   const [users, setUsers] = useState([]);
   const [openUser, setOpenUser] = useState(false);
   const [form, setForm] = useState({ email: "", name: "", password: "", role: "receptionist" });
+  const [pwd, setPwd] = useState({ current_password: "", new_password: "" });
 
   const load = async () => {
     const s = await api.get("/settings");

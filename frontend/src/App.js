@@ -14,6 +14,7 @@ import Billing from "./pages/Billing";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import AppLayout from "./components/layout/AppLayout";
+import SignatureCursor from "./components/SignatureCursor";
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -29,6 +30,7 @@ function App() {
         <AuthProvider>
           <BrowserRouter>
             <Toaster position="top-center" richColors />
+            <SignatureCursor />
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route
