@@ -120,18 +120,36 @@ class UserOut(BaseModel):
     role: str
     created_at: str
 
+class PrescribedMed(BaseModel):
+    name: str = ""
+    dosage: str = ""
+    frequency: str = ""
+    duration: str = ""
+    notes: str = ""
+
 class PatientIn(BaseModel):
     name: str
     age: Optional[int] = None
-    gender: Optional[Literal["male", "female", "other"]] = None
+    gender: Optional[Literal["male", "female"]] = None
     phone: Optional[str] = ""
     address: Optional[str] = ""
     blood_type: Optional[str] = ""
-    disease_type: Optional[Literal["cancer", "diabetes", "hypertension", "other", ""]] = ""
+    disease_type: Optional[str] = ""
+    cancer_subtype: Optional[str] = ""
     disease_stage: Optional[str] = ""
+    severity: Optional[Literal["mild", "moderate", "severe", "critical", ""]] = ""
+    current_status: Optional[str] = ""
+    disease_duration: Optional[str] = ""
+    temperature: Optional[float] = None
+    main_symptoms: Optional[str] = ""
+    chronic_conditions: Optional[List[str]] = []
     medical_history: Optional[str] = ""
     allergies: Optional[str] = ""
     medications: Optional[List[str]] = []
+    prescribed_medications: Optional[List[PrescribedMed]] = []
+    lab_tests: Optional[List[str]] = []
+    follow_up_date: Optional[str] = ""
+    patient_instructions: Optional[str] = ""
     doctor_id: Optional[str] = ""
     notes: Optional[str] = ""
     tags: Optional[List[str]] = []

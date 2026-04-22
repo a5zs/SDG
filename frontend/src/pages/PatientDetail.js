@@ -13,10 +13,11 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "../components/ui/dialog";
 import { ArrowLeft, ArrowRight, Plus, Upload, AlertTriangle, Stethoscope, FileText, Pill } from "lucide-react";
 import { toast } from "sonner";
+import { DISEASE_CATEGORIES, CANCER_TYPES, CHRONIC_CONDITIONS, LAB_TESTS } from "./Patients";
 
 export default function PatientDetail() {
   const { id } = useParams();
-  const { t, isRTL } = useLang();
+  const { t, isRTL, lang } = useLang();
   const { user, formatApiError } = useAuth();
   const nav = useNavigate();
   const [patient, setPatient] = useState(null);
@@ -106,11 +107,71 @@ export default function PatientDetail() {
         <TabsContent value="profile" className="mt-4">
           <Card className="p-6 border border-sand bg-white">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <Field label={t("disease_type")} value={patient.disease_type ? t(patient.disease_type) : "—"} />
-              <Field label={t("stage")} value={patient.disease_stage || "—"} />
-              <Field label={t("address")} value={patient.address || "—"} />
-              <Field label={t("allergies")} value={patient.allergies || "—"} />
-              <Field label={t("medications_list")} value={(patient.medications || []).join("، ") || "—"} />
+              <Field label={t("disease_type")} value={(() => {
+                const d = DISEASE_CATEGORIES.find((x) => x.value === patient.disease_type);
+                return d ? (isRTL ? d.label_ar : d.label_en) : "—";
+              })()} />
+              {patient.disease_type === "cancer" && (
+                <Field label={t("cancer_subtype")} value={(() => {
+                  const c = CANCER_TYPES.find((x) => x.value === patient.cancer_subtype);
+                  return c ? (isRTL ? c.label_ar : c.label_en) : "—";
+                })()} />
+              )}
+              {patient.severity && <Field label={t("severity")} value={t(patient.severity)} />}
+              {patient.disease_stage && <Field label={t("stage")} value={patient.disease_stage} />}
+              {patient.current_status && <Field label={t("current_status")} value={patient.current_status} />}
+              {patient.disease_duration && <Field label={t("disease_duration")} value={patient.disease_duration} />}
+              {patient.temperature && <Field label={t("temperature")} value={`${patient.temperature}°C`} />}
+              <Field label={t("address") || "العنوان"} value={patient.address || "—"} />
+              <Field label={lang === "ar" ? "الحساسية من الأدوية" : "Drug allergies"} value={patient.allergies || "—"} />
+              {patient.main_symptoms && <Field label={t("main_symptoms")} value={patient.main_symptoms} wide />}
+              {(patient.chronic_conditions || []).length > 0 && (
+                <div className="md:col-span-2">
+                  <div className="text-xs font-medium uppercase tracking-wider text-ink-soft mb-2">{t("chronic_conditions")}</div>
+                  <div className="flex gap-2 flex-wrap">
+                    {patient.chronic_conditions.map((v) => {
+                      const c = CHRONIC_CONDITIONS.find((x) => x.value === v);
+                      return <Badge key={v} variant="outline" className="border-sand">{c?.emoji} {c?.label_ar || v}</Badge>;
+                    })}
+                  </div>
+                </div>
+              )}
+              {(patient.lab_tests || []).length > 0 && (
+                <div className="md:col-span-2">
+                  <div className="text-xs font-medium uppercase tracking-wider text-ink-soft mb-2">{t("lab_tests")}</div>
+                  <div className="flex gap-2 flex-wrap">
+                    {patient.lab_tests.map((v) => {
+                      const l = LAB_TESTS.find((x) => x.value === v);
+                      return <Badge key={v} variant="outline" className="border-sand">{l?.emoji} {l?.label_ar || v}</Badge>;
+                    })}
+                  </div>
+                </div>
+              )}
+              {(patient.prescribed_medications || []).length > 0 && (
+                <div className="md:col-span-2">
+                  <div className="text-xs font-medium uppercase tracking-wider text-ink-soft mb-2">{t("prescribed_meds")}</div>
+                  <div className="border border-sand rounded-lg overflow-hidden">
+                    <div className="grid grid-cols-12 bg-cream px-3 py-2 text-xs font-semibold text-ink-soft">
+                      <div className="col-span-3">{t("med_name")}</div>
+                      <div className="col-span-2">{t("dosage")}</div>
+                      <div className="col-span-2">{t("frequency")}</div>
+                      <div className="col-span-2">{t("duration")}</div>
+                      <div className="col-span-3">{t("notes")}</div>
+                    </div>
+                    {patient.prescribed_medications.map((m, i) => (
+                      <div key={i} className="grid grid-cols-12 px-3 py-2 border-t border-sand text-sm">
+                        <div className="col-span-3 font-medium">{m.name}</div>
+                        <div className="col-span-2">{m.dosage}</div>
+                        <div className="col-span-2">{m.frequency}</div>
+                        <div className="col-span-2">{m.duration}</div>
+                        <div className="col-span-3 text-ink-soft">{m.notes}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {patient.follow_up_date && <Field label={t("follow_up_date")} value={patient.follow_up_date} />}
+              {patient.patient_instructions && <Field label={t("patient_instructions")} value={patient.patient_instructions} wide />}
               <Field label={t("medical_history")} value={patient.medical_history || "—"} wide />
               <Field label={t("notes")} value={patient.notes || "—"} wide />
             </div>
