@@ -1,0 +1,95 @@
+{
+  "theme": "light",
+  "archetype": "1 - Organic & Earthy",
+  "direction": "rtl",
+  "colors": {
+    "background": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "primary": "#2C5545",
+    "primary_hover": "#224235",
+    "accent_critical": "#C84C31",
+    "accent_warning": "#D98E2E",
+    "accent_success": "#2C5545",
+    "border": "#E5E3DB",
+    "text_primary": "#1A2320",
+    "text_secondary": "#5B6B65",
+    "sidebar_bg": "#2C5545",
+    "sidebar_text": "#FFFFFF",
+    "sidebar_text_muted": "#A3B8B0"
+  },
+  "typography": {
+    "font_family_headings": "'Tajawal', sans-serif",
+    "font_family_body": "'IBM Plex Sans Arabic', sans-serif",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700&display=swap",
+    "h1": "text-3xl md:text-4xl font-bold tracking-tight text-[#1A2320]",
+    "h2": "text-2xl md:text-3xl font-bold tracking-tight text-[#1A2320]",
+    "h3": "text-xl md:text-2xl font-medium text-[#1A2320]",
+    "body": "text-base font-normal text-[#5B6B65] leading-relaxed",
+    "small_label": "text-sm font-medium text-[#5B6B65] uppercase tracking-wider"
+  },
+  "spacing_and_layout": {
+    "page_padding": "p-6 md:p-8",
+    "card_padding": "p-6",
+    "gap_standard": "gap-6",
+    "border_radius": "rounded-xl",
+    "shadows": {
+      "card_default": "shadow-sm",
+      "card_hover": "shadow-md transition-shadow duration-200"
+    },
+    "grid_dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+  },
+  "components": {
+    "card": "bg-white border border-[#E5E3DB] rounded-xl shadow-sm",
+    "button_primary": "bg-[#2C5545] text-white hover:bg-[#224235] rounded-lg px-4 py-2 font-medium transition-colors",
+    "button_critical": "bg-[#C84C31] text-white hover:bg-[#B0432B] rounded-lg px-4 py-2 font-medium transition-colors",
+    "button_outline": "bg-transparent border border-[#E5E3DB] text-[#1A2320] hover:bg-[#FAF9F6] rounded-lg px-4 py-2 font-medium transition-colors",
+    "input": "bg-white border border-[#E5E3DB] rounded-lg px-4 py-2 focus:ring-2 focus:ring-[#2C5545]/20 focus:border-[#2C5545] outline-none text-[#1A2320] placeholder:text-[#A3B8B0]",
+    "badge_critical": "bg-[#C84C31]/10 text-[#C84C31] px-2.5 py-0.5 rounded-full text-xs font-semibold",
+    "badge_normal": "bg-[#2C5545]/10 text-[#2C5545] px-2.5 py-0.5 rounded-full text-xs font-semibold",
+    "sidebar": "Fixed for RTL (right side) or LTR (left side). Uses #2C5545 background for deep contrast and distinct medical authority."
+  },
+  "design_features": {
+    "login_page": "Split screen layout. Image on one side (occupying 50% width on desktop) with a warm overlay. Clean, centered login form on the other side.",
+    "rtl_support": "CRITICAL: The entire UI must respect RTL. Margins, paddings, absolute positioning, and icon directions must flip. Use Tailwind's logical properties (e.g., ms-4, pe-4, start-0) instead of physical ones (ml-4, pr-4, left-0).",
+    "critical_state_highlighting": "Use the Coral accent (#C84C31) for critical patients, conflicting medications, or overdue payments. Never use standard pure red.",
+    "data_density": "Use Shadcn Table. Keep paddings tight (py-2 px-3) inside table cells to allow scanning. Use subtle row hover effects (hover:bg-[#FAF9F6]).",
+    "medical_records": "Timeline view for visits. Use icons (Pill, FileText, Syringe, Stethoscope) to denote entry types."
+  },
+  "motion": {
+    "hover": "Subtle translation (-translate-y-0.5) and shadow increase on clickable cards.",
+    "page_transition": "Fade in and slight upward translation (translate-y-2 to 0, opacity 0 to 1) for main content areas.",
+    "modals": "Shadcn Dialog with backdrop blur (backdrop-blur-sm) to keep focus on the action."
+  },
+  "accessibility": {
+    "contrast": "Ensure text over colored backgrounds meets APCA standards. White text on Primary (#2C5545) is accessible.",
+    "focus": "All interactive elements must have visible focus rings (focus:ring-2 focus:ring-[#2C5545] focus:ring-offset-2).",
+    "data_testid": "ALL interactive and informational elements MUST include a data-testid attribute in kebab-case (e.g., data-testid='login-submit-button', data-testid='patient-card-1')."
+  },
+  "media": {
+    "login_background": {
+      "url": "https://images.pexels.com/photos/7108324/pexels-photo-7108324.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1024&w=1536",
+      "description": "Warm, modern medical clinic interior used for the login page split-screen background."
+    },
+    "doctor_avatar_1": {
+      "url": "https://images.pexels.com/photos/19438566/pexels-photo-19438566.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150&w=150",
+      "description": "Professional doctor portrait for user profile avatars."
+    },
+    "doctor_avatar_2": {
+      "url": "https://images.pexels.com/photos/32160037/pexels-photo-32160037.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150&w=150",
+      "description": "Professional doctor portrait for user profile avatars."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Initialize Tailwind with the provided color palette in tailwind.config.js.",
+    "2. Add Google Fonts (Tajawal and IBM Plex Sans Arabic) to index.html and apply them globally.",
+    "3. Set dir='rtl' on the <html> tag in index.html to ensure right-to-left layout by default. Add a language toggle to switch to 'ltr'.",
+    "4. Exclusively use Tailwind's logical properties (e.g., ms-, me-, ps-, pe-, start-, end-, rounded-s-, border-e-) instead of physical ones (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, border-r-) so the UI flips perfectly when toggling LTR/RTL.",
+    "5. Use the provided login background image for the authentication page.",
+    "6. Build a persistent Sidebar that lives on the 'start' edge (right in RTL, left in LTR) with the primary deep green color.",
+    "7. Implement Shadcn UI components but override their default borders/radii to match the 'components' rules defined here.",
+    "8. Ensure every form input, button, and dynamic list item has a unique 'data-testid' attribute.",
+    "9. For charts, use Recharts and apply the primary (#2C5545) and accent (#C84C31) colors for data lines/bars.",
+    "10. Make sure all .js files (not .tsx) are used for frontend components.",
+    "11. Ensure Lucide React icons are used, and appropriately flipped for RTL if they imply direction (e.g. arrow-right becomes arrow-left in appearance)."
+  ]
+}
