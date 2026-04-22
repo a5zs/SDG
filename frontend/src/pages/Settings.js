@@ -79,12 +79,44 @@ export default function Settings() {
     } catch (e) { toast.error(formatApiError(e.response?.data?.detail)); }
   };
 
+  const submitPwd = async () => {
+    try {
+      if (!pwd.current_password || !pwd.new_password) return toast.error("—");
+      await api.post("/auth/change-password", pwd);
+      toast.success(t("success"));
+      setPwd({ current_password: "", new_password: "" });
+    } catch (e) { toast.error(formatApiError(e.response?.data?.detail)); }
+  };
+
   return (
     <div className="space-y-6">
       <header>
         <div className="text-sm text-ink-soft font-medium">{t("settings")}</div>
         <h1 className="font-display text-3xl md:text-4xl font-bold text-ink mt-1">{t("settings")}</h1>
       </header>
+
+      <Card className="p-6 border border-sand bg-white">
+        <h3 className="font-display text-lg font-semibold text-ink mb-4">{t("change_password")}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Label>{t("current_password")}</Label>
+            <Input type="password" value={pwd.current_password}
+                   onChange={(e) => setPwd({ ...pwd, current_password: e.target.value })}
+                   data-testid="current-pwd-input" />
+          </div>
+          <div>
+            <Label>{t("new_password")}</Label>
+            <Input type="password" value={pwd.new_password}
+                   onChange={(e) => setPwd({ ...pwd, new_password: e.target.value })}
+                   data-testid="new-pwd-input" />
+          </div>
+        </div>
+        <div className="mt-4">
+          <Button className="bg-brand text-white hover:bg-brand-hover" onClick={submitPwd} data-testid="change-pwd-btn">
+            {t("change_password")}
+          </Button>
+        </div>
+      </Card>
 
       <Card className="p-6 border border-sand bg-white">
         <h3 className="font-display text-lg font-semibold text-ink mb-4">{t("clinic_name")}</h3>

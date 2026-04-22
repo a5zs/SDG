@@ -2,9 +2,11 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Users, CalendarClock, Pill, Receipt,
   BarChart3, Settings as SettingsIcon, LogOut, Globe, Stethoscope,
+  Sun, Moon,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLang } from "../../context/LangContext";
+import { useTheme } from "../../context/ThemeContext";
 
 const Item = ({ to, icon: Icon, label, testId }) => (
   <NavLink
@@ -25,6 +27,7 @@ const Item = ({ to, icon: Icon, label, testId }) => (
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const { t, lang, toggle } = useLang();
+  const { theme, toggle: toggleTheme } = useTheme();
   const nav = useNavigate();
 
   const roleLabel = {
@@ -75,6 +78,16 @@ export default function AppLayout() {
             <span className="text-xs">{lang === "ar" ? "AR" : "EN"}</span>
           </button>
           <button
+            onClick={toggleTheme}
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm text-white/80 hover:bg-white/10 mb-2"
+            data-testid="toggle-theme-btn"
+          >
+            <span className="flex items-center gap-2">
+              {theme === "dark" ? <Moon size={16} /> : <Sun size={16} />} {t("theme")}
+            </span>
+            <span className="text-xs">{theme === "dark" ? t("dark_theme") : t("light_theme")}</span>
+          </button>
+          <button
             onClick={async () => { await logout(); nav("/login"); }}
             className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/80 hover:bg-white/10"
             data-testid="logout-btn"
@@ -91,9 +104,14 @@ export default function AppLayout() {
           <Stethoscope size={20} />
           <span className="font-display font-bold">{t("app_name")}</span>
         </div>
-        <button onClick={toggle} className="text-xs bg-white/10 px-2 py-1 rounded">
-          {lang === "ar" ? "EN" : "AR"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={toggleTheme} className="bg-white/10 p-1.5 rounded" data-testid="mobile-theme-btn">
+            {theme === "dark" ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
+          <button onClick={toggle} className="text-xs bg-white/10 px-2 py-1 rounded">
+            {lang === "ar" ? "EN" : "AR"}
+          </button>
+        </div>
       </div>
 
       {/* Content */}

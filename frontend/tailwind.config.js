@@ -38,9 +38,13 @@ module.exports = {
         },
         critical: { DEFAULT: "#C84C31", hover: "#B0432B", soft: "#FBEEEA" },
         warn: { DEFAULT: "#D98E2E", soft: "#FBF1DF" },
-        cream: "#FAF9F6",
-        sand: "#E5E3DB",
-        ink: { DEFAULT: "#1A2320", soft: "#5B6B65", muted: "#A3B8B0" },
+        cream: "hsl(var(--c-cream))",
+        sand: "hsl(var(--c-sand))",
+        ink: {
+          DEFAULT: "hsl(var(--c-ink))",
+          soft: "hsl(var(--c-ink-soft))",
+          muted: "#A3B8B0",
+        },
         chart: {
           1: "hsl(var(--chart-1))",
           2: "hsl(var(--chart-2))",

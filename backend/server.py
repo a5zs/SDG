@@ -222,6 +222,21 @@ async def logout(response: Response, user: dict = Depends(get_current_user)):
 async def me(user: dict = Depends(get_current_user)):
     return user
 
+class ChangePasswordIn(BaseModel):
+    current_password: str
+    new_password: str
+
+@api.post("/auth/change-password")
+async def change_password(data: ChangePasswordIn, user: dict = Depends(get_current_user)):
+    u = await db.users.find_one({"id": user["id"]})
+    if not u or not verify_password(data.current_password, u["password_hash"]):
+        raise HTTPException(status_code=400, detail="كلمة المرور الحالية غير صحيحة")
+    if len(data.new_password) < 4:
+        raise HTTPException(status_code=400, detail="كلمة المرور الجديدة قصيرة جداً")
+    await db.users.update_one({"id": user["id"]}, {"$set": {"password_hash": hash_password(data.new_password)}})
+    await audit(user, "update", "password", user["id"])
+    return {"message": "تم تغيير كلمة المرور"}
+
 # ---------- Users (admin) ----------
 @api.get("/users")
 async def list_users(user: dict = Depends(require_roles("admin"))):
@@ -840,7 +855,7 @@ async def startup():
     await db.visits.create_index("patient_id")
     # Seed admin
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@clinic.com").lower()
-    admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
+    admin_password = os.environ.get("ADMIN_PASSWORD", "admin")
     existing = await db.users.find_one({"email": admin_email})
     if not existing:
         await db.users.insert_one({
@@ -852,21 +867,28 @@ async def startup():
             "created_at": iso(now_utc()),
         })
         logging.info(f"Seeded admin {admin_email}")
-    # Seed a few sample roles for testing
-    for (em, nm, rl, pw) in [
-        ("doctor@clinic.com", "د. أحمد", "doctor", "doctor123"),
-        ("reception@clinic.com", "استقبال", "receptionist", "reception123"),
-        ("nurse@clinic.com", "ممرضة", "nurse", "nurse123"),
+    elif not verify_password(admin_password, existing["password_hash"]):
+        await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_password(admin_password)}})
+        logging.info(f"Reset admin password for {admin_email}")
+    # Seed a few sample roles for testing (password = "admin" for all)
+    for (em, nm, rl) in [
+        ("doctor@clinic.com", "د. مصعب", "doctor"),
+        ("reception@clinic.com", "استقبال", "receptionist"),
+        ("nurse@clinic.com", "ممرضة", "nurse"),
     ]:
-        if not await db.users.find_one({"email": em}):
+        existing_u = await db.users.find_one({"email": em})
+        if not existing_u:
             await db.users.insert_one({
                 "id": str(uuid.uuid4()),
                 "email": em,
-                "password_hash": hash_password(pw),
+                "password_hash": hash_password("admin"),
                 "name": nm,
                 "role": rl,
                 "created_at": iso(now_utc()),
             })
+        elif not verify_password("admin", existing_u["password_hash"]):
+            # Reset seeded demo user password to "admin" on first boot after this change
+            await db.users.update_one({"email": em}, {"$set": {"password_hash": hash_password("admin")}})
     # Seed default medications if empty
     if await db.medications.count_documents({}) == 0:
         defaults = [

@@ -13,7 +13,7 @@ export default function Login() {
   const { t, toggle, lang } = useLang();
   const nav = useNavigate();
   const [email, setEmail] = useState("admin@clinic.com");
-  const [password, setPassword] = useState("admin123");
+  const [password, setPassword] = useState("admin");
   const [busy, setBusy] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
@@ -123,10 +123,11 @@ export default function Login() {
           </Button>
 
           <div className="text-xs text-ink-soft bg-white border border-sand rounded-lg p-3 space-y-1">
-            <div className="font-semibold text-ink">Demo:</div>
-            <div>admin@clinic.com / admin123</div>
-            <div>doctor@clinic.com / doctor123</div>
-            <div>reception@clinic.com / reception123</div>
+            <div className="font-semibold text-ink">Demo (كلمة السر: admin):</div>
+            <div>admin@clinic.com</div>
+            <div>doctor@clinic.com</div>
+            <div>reception@clinic.com</div>
+            <div>nurse@clinic.com</div>
           </div>
         </form>
       </div>

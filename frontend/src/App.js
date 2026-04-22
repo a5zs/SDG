@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { LangProvider } from "./context/LangContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Patients from "./pages/Patients";
@@ -23,33 +24,35 @@ function Protected({ children }) {
 
 function App() {
   return (
-    <LangProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Toaster position="top-center" richColors />
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route
-              path="/"
-              element={
-                <Protected>
-                  <AppLayout />
-                </Protected>
-              }
-            >
-              <Route index element={<Dashboard />} />
-              <Route path="patients" element={<Patients />} />
-              <Route path="patients/:id" element={<PatientDetail />} />
-              <Route path="appointments" element={<Appointments />} />
-              <Route path="medications" element={<Medications />} />
-              <Route path="billing" element={<Billing />} />
-              <Route path="reports" element={<Reports />} />
-              <Route path="settings" element={<Settings />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </LangProvider>
+    <ThemeProvider>
+      <LangProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Toaster position="top-center" richColors />
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route
+                path="/"
+                element={
+                  <Protected>
+                    <AppLayout />
+                  </Protected>
+                }
+              >
+                <Route index element={<Dashboard />} />
+                <Route path="patients" element={<Patients />} />
+                <Route path="patients/:id" element={<PatientDetail />} />
+                <Route path="appointments" element={<Appointments />} />
+                <Route path="medications" element={<Medications />} />
+                <Route path="billing" element={<Billing />} />
+                <Route path="reports" element={<Reports />} />
+                <Route path="settings" element={<Settings />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </LangProvider>
+    </ThemeProvider>
   );
 }
 

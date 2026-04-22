@@ -29,6 +29,45 @@
     --chart-4: 170 35% 35%;
     --chart-5: 200 30% 40%;
     --radius: 0.75rem;
+
+    /* Clinic-specific tokens (surfaces) */
+    --c-cream: 46 28% 97%;
+    --c-sand: 45 14% 88%;
+    --c-ink: 150 14% 12%;
+    --c-ink-soft: 155 8% 39%;
+    --c-surface: 0 0% 100%;
+  }
+  .dark {
+    --background: 155 18% 8%;      /* near-black green */
+    --foreground: 45 18% 92%;
+    --card: 155 14% 11%;
+    --card-foreground: 45 18% 92%;
+    --popover: 155 14% 11%;
+    --popover-foreground: 45 18% 92%;
+    --primary: 150 40% 45%;         /* lighter sage for dark */
+    --primary-foreground: 155 18% 8%;
+    --secondary: 155 10% 16%;
+    --secondary-foreground: 45 18% 92%;
+    --muted: 155 10% 16%;
+    --muted-foreground: 155 8% 65%;
+    --accent: 155 10% 16%;
+    --accent-foreground: 45 18% 92%;
+    --destructive: 11 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 155 10% 20%;
+    --input: 155 10% 20%;
+    --ring: 150 40% 45%;
+    --chart-1: 150 40% 55%;
+    --chart-2: 11 70% 60%;
+    --chart-3: 35 80% 60%;
+    --chart-4: 170 40% 50%;
+    --chart-5: 200 40% 55%;
+
+    --c-cream: 155 14% 11%;
+    --c-sand: 155 10% 20%;
+    --c-ink: 45 18% 92%;
+    --c-ink-soft: 155 8% 65%;
+    --c-surface: 155 14% 11%;
   }
 }
 
